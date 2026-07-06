@@ -1,0 +1,528 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.porting</groupId>
+    <artifactId>portingserviceA</artifactId>
+    <version>1.0.0</version>
+
+    <packaging>war</packaging>
+
+    <properties>
+        <axis2.version>1.8.2</axis2.version>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+    </properties>
+
+    <dependencies>
+
+        <dependency>
+            <groupId>org.apache.axis2</groupId>
+            <artifactId>axis2-kernel</artifactId>
+            <version>${axis2.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.apache.axis2</groupId>
+            <artifactId>axis2-adb</artifactId>
+            <version>${axis2.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.apache.axis2</groupId>
+            <artifactId>axis2-transport-http</artifactId>
+            <version>${axis2.version}</version>
+        </dependency>
+        
+        <dependency>
+    <groupId>org.apache.axis2</groupId>
+    <artifactId>axis2-transport-local</artifactId>
+    <version>${axis2.version}</version>
+</dependency>
+
+        <dependency>
+            <groupId>org.jboss.logging</groupId>
+            <artifactId>jboss-logging</artifactId>
+            <version>3.5.3.Final</version>
+        </dependency>
+        
+        <!--JAX-RS Dependecies-->
+        <dependency>
+    <groupId>javax.ws.rs</groupId>
+    <artifactId>javax.ws.rs-api</artifactId>
+    <version>2.1.1</version>
+    <scope>provided</scope>
+</dependency>
+
+<dependency>
+    <groupId>javax.servlet</groupId>
+    <artifactId>javax.servlet-api</artifactId>
+    <version>4.0.1</version>
+    <scope>provided</scope>
+</dependency>
+
+<dependency>
+    <groupId>io.swagger.core.v3</groupId>
+    <artifactId>swagger-jaxrs2</artifactId>
+    <version>2.2.20</version>
+</dependency>
+
+<dependency>
+    <groupId>io.swagger.core.v3</groupId>
+    <artifactId>swagger-annotations</artifactId>
+    <version>2.2.20</version>
+</dependency>
+
+<dependency>
+    <groupId>io.swagger.core.v3</groupId>
+    <artifactId>swagger-integration</artifactId>
+    <version>2.2.20</version>
+</dependency>
+
+<dependency>
+    <groupId>org.webjars</groupId>
+    <artifactId>swagger-ui</artifactId>
+    <version>5.17.14</version>
+</dependency>
+
+<dependency>
+    <groupId>org.webjars</groupId>
+    <artifactId>webjars-locator-core</artifactId>
+    <version>0.55</version>
+</dependency>
+
+<dependency>
+    <groupId>com.fasterxml.jackson.core</groupId>
+    <artifactId>jackson-annotations</artifactId>
+    <version>2.13.5</version>
+</dependency>
+
+    </dependencies>
+
+    <build>
+
+        <plugins>
+
+            <!-- WSDL2CODE -->
+            <plugin>
+                <groupId>org.apache.axis2</groupId>
+                <artifactId>axis2-wsdl2code-maven-plugin</artifactId>
+                <version>${axis2.version}</version>
+
+                <executions>
+                    <execution>
+                        <id>wsdl2code</id>
+                        <phase>generate-sources</phase>
+
+                        <goals>
+                            <goal>wsdl2code</goal>
+                        </goals>
+
+                        <configuration>
+                            <wsdlFile>
+                                ${project.basedir}/src/main/resources/wsdl/PortingService.wsdl
+                            </wsdlFile>
+
+                            <generateServerSide>true</generateServerSide>
+                            <generateServicesXml>true</generateServicesXml>
+                            <databindingName>adb</databindingName>
+
+                            <packageName>com.porting.service</packageName>
+
+                            <outputDirectory>
+                                ${project.build.directory}/generated-sources/axis2
+                            </outputDirectory>
+
+                        </configuration>
+
+                    </execution>
+                    
+                   <execution>
+    <id>generate-operator-notification-client-stub</id>
+    <phase>generate-sources</phase>
+
+    <goals>
+        <goal>wsdl2code</goal>
+    </goals>
+
+    <configuration>
+
+        <!-- WSDL FILE -->
+        <wsdlFile>
+            ${project.basedir}/src/main/resources/wsdl/OperatorNotification.wsdl
+        </wsdlFile>
+
+        <!-- CLIENT ONLY -->
+        <generateServerSide>false</generateServerSide>
+
+        <!-- AXIS2 DATA BINDING -->
+        <databindingName>adb</databindingName>
+
+        <!-- PACKAGE FOR STUB -->
+        <packageName>com.porting.client</packageName>
+
+        <!-- OUTPUT DIRECTORY -->
+        <outputDirectory>
+            ${project.build.directory}/generated-sources/serviceB
+        </outputDirectory>
+
+    </configuration>
+</execution>
+            </executions>
+            </plugin>
+            
+
+            <!-- ADD SOURCES -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>build-helper-maven-plugin</artifactId>
+                <version>3.3.0</version>
+
+                <executions>
+                    <execution>
+                        <id>add-sources</id>
+                        <phase>generate-sources</phase>
+
+                        <goals>
+                            <goal>add-source</goal>
+                        </goals>
+
+                        <configuration>
+                            <sources>
+                                <source>
+                                      ${project.build.directory}/generated-sources/axis2/src
+                                </source>
+                            </sources>
+                        </configuration>
+
+                    </execution>
+            <execution>
+                   <id>add-serviceB-client-sources</id>
+                      <phase>generate-sources</phase>
+                            <goals>
+                               <goal>add-source</goal>
+                            </goals>
+    <configuration>
+        <sources>
+            <source>
+                ${project.build.directory}/generated-sources/serviceB
+            </source>
+        </sources>
+    </configuration>
+</execution>
+                </executions>
+                
+            </plugin>
+            
+            <!-- AAR Generation-->
+            <plugin>
+    <groupId>org.apache.axis2</groupId>
+    <artifactId>axis2-aar-maven-plugin</artifactId>
+    <version>${axis2.version}</version>
+
+    <extensions>true</extensions>
+
+    <executions>
+        <execution>
+            <phase>package</phase>
+
+            <goals>
+                <goal>aar</goal>
+            </goals>
+
+        </execution>
+    </executions>
+
+    <configuration>
+
+        <servicesXmlFile>
+            ${project.build.directory}/generated-sources/axis2/resources/services.xml
+        </servicesXmlFile>
+
+    </configuration>
+
+</plugin>
+
+            <plugin>
+    <groupId>org.apache.maven.plugins</groupId>
+    <artifactId>maven-war-plugin</artifactId>
+    <version>3.4.0</version>
+
+    <configuration>
+       <webResources>
+
+    <!-- OpenAPI JSON -->
+    <resource>
+
+        <directory>${project.build.directory}</directory>
+
+        <includes>
+            <include>openapi.json</include>
+        </includes>
+
+    </resource>
+
+    <!-- Swagger UI -->
+    <resource>
+
+        <directory>
+${project.build.directory}/swagger-ui/swagger-ui-5.17.14/dist
+        </directory>
+
+        <targetPath>swagger-ui</targetPath>
+
+    </resource>
+
+</webResources>
+
+        
+        <failOnMissingWebXml>false</failOnMissingWebXml>
+        
+    </configuration>
+</plugin>
+
+
+<!--Downloads Swagger-ui-->
+
+<plugin>
+    <groupId>com.googlecode.maven-download-plugin</groupId>
+    <artifactId>download-maven-plugin</artifactId>
+    <version>1.9.0</version>
+
+    <executions>
+
+        <execution>
+            <id>download-swagger-ui</id>
+            <phase>generate-resources</phase>
+
+            <goals>
+                <goal>wget</goal>
+            </goals>
+
+            <configuration>
+
+                <url>
+https://github.com/swagger-api/swagger-ui/archive/refs/tags/v5.17.14.zip
+                </url>
+
+                <outputDirectory>
+                    ${project.build.directory}
+                </outputDirectory>
+
+                <outputFileName>swagger-ui.zip</outputFileName>
+
+                <skipCache>true</skipCache>
+
+            </configuration>
+
+        </execution>
+
+    </executions>
+
+</plugin>
+
+<!--Unzips the Swagger-ui-->
+
+<plugin>
+    <groupId>org.codehaus.mojo</groupId>
+    <artifactId>truezip-maven-plugin</artifactId>
+    <version>1.2</version>
+
+    <executions>
+
+        <execution>
+
+            <id>unzip-swagger-ui</id>
+
+            <phase>generate-resources</phase>
+
+            <goals>
+                <goal>copy</goal>
+            </goals>
+
+            <configuration>
+
+                <fileset>
+
+                    <directory>
+                        ${project.build.directory}/swagger-ui.zip
+                    </directory>
+
+                    <outputDirectory>
+                        ${project.build.directory}/swagger-ui
+                    </outputDirectory>
+
+                </fileset>
+
+            </configuration>
+
+        </execution>
+
+    </executions>
+
+</plugin>
+
+
+<!--Replace URL-->
+
+<plugin>
+    <groupId>com.google.code.maven-replacer-plugin</groupId>
+    <artifactId>replacer</artifactId>
+    <version>1.5.3</version>
+
+    <executions>
+
+        <!-- Update Swagger UI -->
+        <execution>
+            <id>update-swagger-ui-url</id>
+
+            <phase>prepare-package</phase>
+
+            <goals>
+                <goal>replace</goal>
+            </goals>
+
+            <configuration>
+
+                <file>
+                    ${project.build.directory}/swagger-ui/swagger-ui-5.17.14/dist/swagger-initializer.js
+                </file>
+
+                <replacements>
+
+                    <replacement>
+
+                        <token>https://petstore.swagger.io/v2/swagger.json</token>
+
+                        <value>../openapi.json</value>
+
+                    </replacement>
+
+                </replacements>
+
+            </configuration>
+
+        </execution>
+
+        <!-- Inject servers into openapi.json -->
+        <execution>
+
+            <id>inject-server-url</id>
+
+            <phase>prepare-package</phase>
+
+            <goals>
+                <goal>replace</goal>
+            </goals>
+
+            <configuration>
+
+                <file>
+                    ${project.build.directory}/openapi.json
+                </file>
+
+                <replacements>
+
+                    <replacement>
+
+                        <token>"openapi" : "3.0.1",</token>
+
+                        <value>
+"openapi" : "3.0.1",
+  "servers" : [ {
+    "url" : "/portingserviceA/api"
+  } ],
+                        </value>
+
+                    </replacement>
+
+                </replacements>
+
+            </configuration>
+
+        </execution>
+
+    </executions>
+
+</plugin>
+
+
+
+<!-- OPENAPI JSON-->
+<plugin>
+    <groupId>io.swagger.core.v3</groupId>
+    <artifactId>swagger-maven-plugin</artifactId>
+    <version>2.2.20</version>
+
+    <executions>
+
+        <execution>
+
+            <phase>compile</phase>
+
+            <goals>
+                <goal>resolve</goal>
+            </goals>
+
+        </execution>
+
+    </executions>
+
+    <configuration>
+
+        <resourcePackages>
+            <resourcePackage>com.porting.rest</resourcePackage>
+        </resourcePackages>
+
+        <outputFileName>openapi</outputFileName>
+
+        <outputPath>${project.build.directory}</outputPath>
+
+        <outputFormat>JSON</outputFormat>
+
+        <prettyPrint>true</prettyPrint>
+
+    </configuration>
+
+</plugin>
+
+<!-- Copies WAR to JBOSS-->
+<plugin>
+    <groupId>org.apache.maven.plugins</groupId>
+    <artifactId>maven-antrun-plugin</artifactId>
+    <version>3.1.0</version>
+
+    <executions>
+        <execution>
+            <id>deploy-war-to-jboss</id>
+            <phase>package</phase>
+
+            <goals>
+                <goal>run</goal>
+            </goals>
+
+            <configuration>
+                <target>
+
+                    <copy
+                        file="${project.build.directory}/${project.build.finalName}.war"
+                        todir="C:/Users/Techtez/Downloads/jboss-eap-7.4.0/jboss-eap-7.4/standalone/deployments"
+                        overwrite="true"/>
+
+                </target>
+            </configuration>
+
+        </execution>
+    </executions>
+
+</plugin>
+
+   
+        </plugins>
+
+    </build>
+
+</project>

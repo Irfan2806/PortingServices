@@ -1,0 +1,58 @@
+{
+  "openapi" : "3.0.1",
+  "tags" : [ {
+    "name" : "Porting Service",
+    "description" : "Operations for Mobile Number Portability"
+  } ],
+  "paths" : {
+    "/ports" : {
+      "post" : {
+        "tags" : [ "Porting Service" ],
+        "summary" : "Submit Port Request",
+        "description" : "Calls Service B over SOAP and returns the result",
+        "operationId" : "submitPortRequest",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/RestPortRequest"
+              }
+            }
+          }
+        },
+        "responses" : {
+          "201" : {
+            "description" : "Port Request Submitted"
+          },
+          "400" : {
+            "description" : "Invalid Request"
+          },
+          "502" : {
+            "description" : "Service B Unavailable"
+          }
+        }
+      }
+    }
+  },
+  "components" : {
+    "schemas" : {
+      "RestPortRequest" : {
+        "type" : "object",
+        "properties" : {
+          "PORT_ID" : {
+            "type" : "string"
+          },
+          "MOBILENUMBER" : {
+            "type" : "string"
+          },
+          "DONOR_OPERATOR" : {
+            "type" : "string"
+          },
+          "RECIPIENT_OPERATOR" : {
+            "type" : "string"
+          }
+        }
+      }
+    }
+  }
+}

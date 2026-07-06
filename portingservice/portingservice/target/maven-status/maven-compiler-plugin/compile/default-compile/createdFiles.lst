@@ -1,0 +1,9 @@
+com\porting\service\NotifyAck$Factory.class
+com\porting\service\NotifyOperator$Factory.class
+com\porting\service\NotifyOperator.class
+com\porting\service\ExtensionMapper.class
+com\porting\service\OperatorService.class
+com\porting\service\OperatorServiceDelegate.class
+com\porting\service\OperatorNotificationServiceMessageReceiverInOut.class
+com\porting\service\NotifyAck.class
+com\porting\service\OperatorNotificationServiceSkeleton.class

@@ -1,0 +1,16 @@
+C:\Users\Techtez\eclipse-workspace\portingserviceA\portingserviceA\src\main\java\com\porting\business\PortingServiceAImpl.java
+C:\Users\Techtez\eclipse-workspace\portingserviceA\portingserviceA\src\main\java\com\porting\rest\ApplicationConfig.java
+C:\Users\Techtez\eclipse-workspace\portingserviceA\portingserviceA\src\main\java\com\porting\rest\dto\RestPortRequest.java
+C:\Users\Techtez\eclipse-workspace\portingserviceA\portingserviceA\src\main\java\com\porting\rest\dto\RestPortResponse.java
+C:\Users\Techtez\eclipse-workspace\portingserviceA\portingserviceA\src\main\java\com\porting\rest\ErrorResponse.java
+C:\Users\Techtez\eclipse-workspace\portingserviceA\portingserviceA\src\main\java\com\porting\rest\PortResource.java
+C:\Users\Techtez\eclipse-workspace\portingserviceA\portingserviceA\src\main\java\com\porting\rest\ServiceBException.java
+C:\Users\Techtez\eclipse-workspace\portingserviceA\portingserviceA\src\main\java\com\porting\rest\ServiceBExceptionMapper.java
+C:\Users\Techtez\eclipse-workspace\portingserviceA\portingserviceA\src\main\java\com\porting\service\PortingServiceADelegate.java
+C:\Users\Techtez\eclipse-workspace\portingserviceA\portingserviceA\target\generated-sources\axis2\src\com\porting\service\ExtensionMapper.java
+C:\Users\Techtez\eclipse-workspace\portingserviceA\portingserviceA\target\generated-sources\axis2\src\com\porting\service\PortingServiceMessageReceiverInOut.java
+C:\Users\Techtez\eclipse-workspace\portingserviceA\portingserviceA\target\generated-sources\axis2\src\com\porting\service\PortingServiceSkeleton.java
+C:\Users\Techtez\eclipse-workspace\portingserviceA\portingserviceA\target\generated-sources\axis2\src\com\porting\service\PortRequest.java
+C:\Users\Techtez\eclipse-workspace\portingserviceA\portingserviceA\target\generated-sources\axis2\src\com\porting\service\PortResponse.java
+C:\Users\Techtez\eclipse-workspace\portingserviceA\portingserviceA\target\generated-sources\serviceB\src\com\porting\client\OperatorNotificationServiceCallbackHandler.java
+C:\Users\Techtez\eclipse-workspace\portingserviceA\portingserviceA\target\generated-sources\serviceB\src\com\porting\client\OperatorNotificationServiceStub.java

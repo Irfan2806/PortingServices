@@ -1,0 +1,15 @@
+<service name="PortingService">
+    <description>Porting Service</description>
+
+    <parameter name="ServiceClass">
+        com.porting.service.PortingServiceSkeleton
+    </parameter>
+
+    <messageReceivers>
+        <messageReceiver
+            mep="http://www.w3.org/ns/wsdl/in-out"
+            class="org.apache.axis2.rpc.receivers.RPCMessageReceiver"/>
+    </messageReceivers>
+
+    <operation name="submitPortRequest"/>
+</service>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="maven-antrun-" default="main">
+  <target name="main">
+    <copy file="C:\Users\Techtez\eclipse-workspace\portingserviceA\portingserviceA\target/portingserviceA-1.0.0.war" todir="C:/Users/Techtez/Downloads/jboss-eap-7.4.0/jboss-eap-7.4/standalone/deployments" overwrite="true" />
+  </target>
+</project>

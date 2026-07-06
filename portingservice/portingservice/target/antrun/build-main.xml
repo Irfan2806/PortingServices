@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="maven-antrun-" default="main">
+  <target name="main">
+    <delete dir="C:\Users\Techtez\eclipse-workspace\portingservice\portingservice\target/axis2-war" />
+    <mkdir dir="C:\Users\Techtez\eclipse-workspace\portingservice\portingservice\target/axis2-war" />
+    <unzip src="C:\Users\Techtez\eclipse-workspace\portingservice\portingservice/src/main/axis2/axis2.war" dest="C:\Users\Techtez\eclipse-workspace\portingservice\portingservice\target/axis2-war" />
+    <copy file="C:/Users/Techtez/eclipse-workspace/portingserviceA/portingserviceA/target/portingserviceA-1.0.0.aar" todir="C:\Users\Techtez\eclipse-workspace\portingservice\portingservice\target/axis2-war/WEB-INF/services" overwrite="true" />
+    <copy file="C:\Users\Techtez\eclipse-workspace\portingservice\portingservice\target/portingservice-1.0.0.aar" todir="C:\Users\Techtez\eclipse-workspace\portingservice\portingservice\target/axis2-war/WEB-INF/services" overwrite="true" />
+    <zip basedir="C:\Users\Techtez\eclipse-workspace\portingservice\portingservice\target/axis2-war" destfile="C:\Users\Techtez\eclipse-workspace\portingservice\portingservice\target/axis2.war" />
+    <copy file="C:\Users\Techtez\eclipse-workspace\portingservice\portingservice\target/axis2.war" todir="C:/Users/Techtez/Downloads/jboss-eap-7.4.0/jboss-eap-7.4/standalone/deployments" overwrite="true" />
+  </target>
+</project>

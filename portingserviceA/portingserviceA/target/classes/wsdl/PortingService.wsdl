@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<definitions name="PortingService"
+    xmlns="http://schemas.xmlsoap.org/wsdl/"
+    xmlns:tns="http://service.porting.com"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+    xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+    targetNamespace="http://service.porting.com">
+
+    <!-- Types -->
+    <types>
+        <xsd:schema targetNamespace="http://service.porting.com">
+
+            <xsd:include schemaLocation="../xsd/PortRequest.xsd"/>
+            <xsd:include schemaLocation="../xsd/PortResponse.xsd"/>
+
+        </xsd:schema>
+    </types>
+
+    <!-- Messages -->
+    <message name="PortRequestMessage">
+        <part name="parameters" element="tns:PortRequest"/>
+    </message>
+
+    <message name="PortResponseMessage">
+        <part name="parameters" element="tns:PortResponse"/>
+    </message>
+
+    <!-- PortType -->
+    <portType name="PortingServicePortType">
+
+        <operation name="submitPortRequest">
+
+            <input message="tns:PortRequestMessage"/>
+
+            <output message="tns:PortResponseMessage"/>
+
+        </operation>
+
+    </portType>
+
+    <!-- Binding -->
+    <binding name="PortingServiceBinding"
+             type="tns:PortingServicePortType">
+
+        <soap:binding
+                style="document"
+                transport="http://schemas.xmlsoap.org/soap/http"/>
+
+        <operation name="submitPortRequest">
+
+            <soap:operation soapAction="submitPortRequest"/>
+
+            <input>
+                <soap:body use="literal"/>
+            </input>
+
+            <output>
+                <soap:body use="literal"/>
+            </output>
+
+        </operation>
+
+    </binding>
+
+    <!-- Service -->
+    <service name="PortingService">
+
+        <port name="PortingServicePort"
+              binding="tns:PortingServiceBinding">
+
+            <soap:address
+    location="http://localhost:8080/axis2/services/PortingService"/>
+
+        </port>
+
+    </service>
+
+</definitions>

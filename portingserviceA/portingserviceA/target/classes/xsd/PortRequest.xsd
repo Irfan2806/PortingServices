@@ -1,0 +1,17 @@
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+            xmlns:tns="http://service.porting.com"
+            targetNamespace="http://service.porting.com"
+            elementFormDefault="qualified">
+
+    <xsd:element name="PortRequest">
+        <xsd:complexType>
+            <xsd:sequence>
+                <xsd:element name="PORT_ID" type="xsd:string"/>
+                <xsd:element name="MOBILENUMBER" type="xsd:string"/>
+                <xsd:element name="DONOR_OPERATOR" type="xsd:string"/>
+                <xsd:element name="RECIPIENT_OPERATOR" type="xsd:string"/>
+            </xsd:sequence>
+        </xsd:complexType>
+    </xsd:element>
+
+</xsd:schema>

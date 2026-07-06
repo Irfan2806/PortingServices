@@ -1,0 +1,60 @@
+<definitions name="OperatorNotificationService"
+    xmlns="http://schemas.xmlsoap.org/wsdl/"
+    xmlns:tns="http://service.porting.com"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+    xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+    targetNamespace="http://service.porting.com">
+
+    <!-- Types -->
+    <types>
+    <xsd:schema targetNamespace="http://service.porting.com">
+        <xsd:include schemaLocation="../xsd/NotifyOperator.xsd"/>
+        <xsd:include schemaLocation="../xsd/NotifyAck.xsd"/>
+    </xsd:schema>
+</types>
+
+    <!-- Messages -->
+    <message name="NotifyRequest">
+        <part name="parameters" element="tns:NotifyOperator"/>
+    </message>
+
+    <message name="NotifyResponse">
+        <part name="parameters" element="tns:NotifyAck"/>
+    </message>
+
+    <!-- PortType -->
+    <portType name="OperatorNotificationPortType">
+        <operation name="notifyOperator">
+            <input message="tns:NotifyRequest"/>
+            <output message="tns:NotifyResponse"/>
+        </operation>
+    </portType>
+
+    <!-- ✅ Binding (REQUIRED) -->
+    <binding name="OperatorNotificationBinding"
+             type="tns:OperatorNotificationPortType">
+        <soap:binding style="document"
+                      transport="http://schemas.xmlsoap.org/soap/http"/>
+
+        <operation name="notifyOperator">
+            <soap:operation soapAction="notifyOperator"/>
+           <input>
+            <soap:body use="literal"/>
+            </input>
+
+            <output>
+                <soap:body use="literal"/>
+            </output>
+        </operation>
+    </binding>
+
+    <!-- ✅ Service (REQUIRED — fixes your error) -->
+    <service name="OperatorNotificationService">
+        <port name="OperatorNotificationPort"
+              binding="tns:OperatorNotificationBinding">
+
+            <soap:address location="http://localhost:8080/portingservice/services/OperatorNotificationService"/>
+        </port>
+    </service>
+
+</definitions>
